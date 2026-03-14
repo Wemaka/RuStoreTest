@@ -7,15 +7,17 @@ import dagger.Module
 import dagger.Provides
 import dagger.hilt.InstallIn
 import dagger.hilt.components.SingletonComponent
-import com.example.rustoretest.data.appdetails.AppApi
-import com.example.rustoretest.data.appdetails.AppDetailsMapper
-import com.example.rustoretest.data.appdetails.AppDetailsRepositoryImpl
-import com.example.rustoretest.data.appdetails.local.AppDatabase
-import com.example.rustoretest.data.appdetails.local.AppDetailsDao
-import com.example.rustoretest.data.appdetails.local.AppDetailsEntityMapper
-import com.example.rustoretest.domain.appdetails.AppDetailsRepository
-import com.example.rustoretest.domain.appdetails.GetAppDetailsUseCase
-import com.example.rustoretest.domain.applist.GetAllAppUseCase
+import com.example.rustoretest.data.remote.AppApi
+import com.example.rustoretest.data.remote.AppRemoteMapper
+import com.example.rustoretest.data.remote.repository.AppDetailsRepositoryImpl
+import com.example.rustoretest.data.local.AppDatabase
+import com.example.rustoretest.data.local.AppDetailsDao
+import com.example.rustoretest.data.local.AppEntityMapper
+import com.example.rustoretest.data.remote.repository.AppListRepositoryImpl
+import com.example.rustoretest.domain.repository.AppDetailsRepository
+import com.example.rustoretest.domain.repository.AppListRepository
+import com.example.rustoretest.domain.usecase.GetAppDetailsUseCase
+import com.example.rustoretest.domain.usecase.GetAllAppUseCase
 import kotlinx.serialization.json.Json
 import okhttp3.MediaType.Companion.toMediaType
 import retrofit2.Retrofit
@@ -55,7 +57,7 @@ object AppModule {
 
     @Provides
     @Singleton
-    fun provideGetAllAppUseCase(repository: AppDetailsRepository): GetAllAppUseCase {
+    fun provideGetAllAppUseCase(repository: AppListRepository): GetAllAppUseCase {
         return GetAllAppUseCase(repository)
     }
 
@@ -77,14 +79,14 @@ object AppModule {
 
     @Provides
     @Singleton
-    fun provideAppDetailsEntityMapper(): AppDetailsEntityMapper {
-        return AppDetailsEntityMapper()
+    fun provideAppDetailsEntityMapper(): AppEntityMapper {
+        return AppEntityMapper()
     }
 
     @Provides
     @Singleton
-    fun provideAppDetailsMapper(): AppDetailsMapper {
-        return AppDetailsMapper()
+    fun provideAppDetailsMapper(): AppRemoteMapper {
+        return AppRemoteMapper()
     }
 
     @Provides
@@ -92,9 +94,18 @@ object AppModule {
     fun provideAppDetailsRepository(
         api: AppApi,
         dao: AppDetailsDao,
-        mapper: AppDetailsMapper,
-        entityMapper: AppDetailsEntityMapper
+        mapper: AppRemoteMapper,
+        entityMapper: AppEntityMapper
     ): AppDetailsRepository {
         return AppDetailsRepositoryImpl(api, dao, mapper, entityMapper)
+    }
+
+    @Provides
+    @Singleton
+    fun provideAppListRepository(
+        api: AppApi,
+        mapper: AppRemoteMapper,
+    ): AppListRepository {
+        return AppListRepositoryImpl(api, mapper)
     }
 }

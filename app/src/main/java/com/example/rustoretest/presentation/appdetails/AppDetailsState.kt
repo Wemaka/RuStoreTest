@@ -1,7 +1,7 @@
 package com.example.rustoretest.presentation.appdetails
 
 import androidx.compose.runtime.Immutable
-import com.example.rustoretest.domain.appdetails.AppDetails
+import com.example.rustoretest.domain.model.AppDetails
 
 @Immutable
 sealed interface AppDetailsState {

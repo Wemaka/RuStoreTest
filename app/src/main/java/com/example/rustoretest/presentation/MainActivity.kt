@@ -4,14 +4,13 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
-import androidx.compose.runtime.remember
 import androidx.navigation.NavType
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
-import com.example.rustoretest.presentation.appdetails.AppDetailsScreen
-import com.example.rustoretest.presentation.applist.AppListScreen
+import com.example.rustoretest.presentation.appdetails.components.AppDetailsScreen
+import com.example.rustoretest.presentation.applist.components.AppListScreen
 import com.example.rustoretest.presentation.theme.RuStoreTestTheme
 import com.example.rustoretest.presentation.util.Screen
 import dagger.hilt.android.AndroidEntryPoint
