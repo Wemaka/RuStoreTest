@@ -24,6 +24,9 @@ class AppListViewModel @Inject constructor(
     private val _state = MutableStateFlow<AppListState>(AppListState.Loading)
     val state = _state.asStateFlow()
 
+    private val _events = Channel<AppListEvent>(BUFFERED)
+    val events = _events.receiveAsFlow()
+
 
     init {
         loadData()
@@ -39,6 +42,12 @@ class AppListViewModel @Inject constructor(
                     appList = apps
                 )
             }
+        }
+    }
+
+    fun showUnderDevelopmentMessage() {
+        viewModelScope.launch {
+            _events.send(AppListEvent.UnderDevelopment)
         }
     }
 }

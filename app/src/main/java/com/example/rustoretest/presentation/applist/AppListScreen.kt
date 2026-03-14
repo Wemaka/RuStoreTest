@@ -13,10 +13,14 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.SnackbarHost
+import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
@@ -24,8 +28,10 @@ import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.navigation.NavHostController
 import com.example.rustoretest.R
+import com.example.rustoretest.presentation.appdetails.AppDetailsEvent
 import com.example.rustoretest.presentation.appdetails.AppDetailsLoading
 import com.example.rustoretest.presentation.util.Screen
+import kotlinx.coroutines.flow.Flow
 
 @Composable
 fun AppListScreen(
@@ -33,8 +39,20 @@ fun AppListScreen(
 ) {
     val viewModel = hiltViewModel<AppListViewModel>()
     val state by viewModel.state.collectAsState()
+    val events = viewModel.events
 
-    Scaffold() { innerPadding ->
+    val snackbarHostState = remember { SnackbarHostState() }
+
+    ObserveEvents(
+        events = events,
+        snackbarHostState = snackbarHostState,
+    )
+
+    Scaffold(
+        snackbarHost = {
+            SnackbarHost(snackbarHostState)
+        }
+    ) { innerPadding ->
         when (val currentState = state) {
             AppListState.Error -> {
                 Column(
@@ -63,13 +81,36 @@ fun AppListScreen(
 
             is AppListState.Content -> {
                 AppListContent(
+                    modifier = Modifier
+                        .fillMaxSize(),
                     content = currentState.appList,
                     onAppClick = {
                         navController.navigate("${Screen.AppDetail.route}/$it")
                     },
-                    modifier = Modifier
-                        .fillMaxSize()
+                    onLogoClick = {
+                        viewModel.showUnderDevelopmentMessage()
+                    }
                 )
+            }
+        }
+    }
+}
+
+@Composable
+private fun ObserveEvents(
+    events: Flow<AppListEvent>,
+    snackbarHostState: SnackbarHostState,
+) {
+    val underDevelopementText = stringResource(R.string.under_development)
+
+    LaunchedEffect(Unit) {
+        events.collect { event ->
+            when (event) {
+                is AppListEvent.UnderDevelopment -> {
+                    snackbarHostState.showSnackbar(
+                        message = underDevelopementText
+                    )
+                }
             }
         }
     }

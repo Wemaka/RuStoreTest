@@ -8,6 +8,7 @@ import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.fontResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.example.rustoretest.domain.appdetails.Category
@@ -19,6 +20,7 @@ fun AppListContent(
     content: List<AppListItem>,
     onAppClick: (String) -> Unit,
     modifier: Modifier = Modifier,
+    onLogoClick: () -> Unit,
 ) {
     Column(
         modifier = modifier
@@ -27,7 +29,8 @@ fun AppListContent(
     ) {
         TopBar(
             modifier = Modifier
-                .padding(vertical = 20.dp, horizontal = 16.dp)
+                .padding(vertical = 20.dp, horizontal = 16.dp),
+            onLogoClick = onLogoClick
         )
 
         AppLazyList(
@@ -52,7 +55,8 @@ private fun Preview() {
                     iconUrl = ""
                 )
             },
-            onAppClick = {}
+            onAppClick = {},
+            onLogoClick = {}
         )
     }
 }

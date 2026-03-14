@@ -30,7 +30,8 @@ import com.example.rustoretest.presentation.theme.RuStoreTestTheme
 
 @Composable
 fun TopBar(
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    onLogoClick: () -> Unit,
 ) {
     Row(
         modifier = modifier
@@ -39,6 +40,8 @@ fun TopBar(
         horizontalArrangement = Arrangement.SpaceBetween
     ) {
         Row(
+            modifier = Modifier
+                .clickable(onClick = onLogoClick),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(6.dp)
         ) {
@@ -80,6 +83,8 @@ fun TopBar(
 @Composable
 private fun Preview() {
     RuStoreTestTheme {
-        TopBar()
+        TopBar(
+            onLogoClick = {}
+        )
     }
 }
