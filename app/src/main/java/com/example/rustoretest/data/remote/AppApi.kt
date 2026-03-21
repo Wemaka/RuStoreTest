@@ -11,4 +11,5 @@ interface AppApi {
 
     @GET("catalog")
     suspend fun getAllApp(): List<AppListItemDto>
+
 }

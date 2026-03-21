@@ -11,6 +11,7 @@ class AppListRepositoryImpl @Inject constructor(
     private val appApi: AppApi,
     private val mapper: AppRemoteMapper,
 ) : AppListRepository {
+
     override suspend fun getAllApp(): List<AppListItem> {
         return try {
             appApi.getAllApp().map { app ->

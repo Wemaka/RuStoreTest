@@ -11,5 +11,5 @@ data class AppListItemDto(
     val description: String,
     val category: Category,
     @SerialName("iconUrl")
-    val icon: String,
+    val icon: String
 )

@@ -27,9 +27,11 @@ class AppDetailsRepositoryImpl @Inject constructor(
                 val dto = appApi.getAppDetails(id)
                 val domain = mapper.toDomain(dto)
                 val entity = entityMapper.toEntity(domain)
+
                 withContext(Dispatchers.IO) {
                     dao.insertAppDetails(entity)
                 }
+
                 domain
             }
         }

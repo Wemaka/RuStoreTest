@@ -40,7 +40,7 @@ class MainActivity : ComponentActivity() {
                             navArgument("id") {
                                 type = NavType.StringType
                             }
-                        )
+                        ),
                     ) {
                         AppDetailsScreen(
                             navController = navController

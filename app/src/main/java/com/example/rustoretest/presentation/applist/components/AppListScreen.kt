@@ -83,6 +83,7 @@ fun AppListScreen(
                     content = currentState.appList,
                     onAppClick = {
                         navController.navigate("${Screen.AppDetail.route}/$it")
+
                     },
                     onLogoClick = {
                         viewModel.showUnderDevelopmentMessage()

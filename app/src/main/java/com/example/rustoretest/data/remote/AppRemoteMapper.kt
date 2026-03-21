@@ -23,6 +23,6 @@ class AppRemoteMapper {
         name = dto.name,
         description = dto.description,
         category = dto.category,
-        iconUrl = dto.icon,
+        iconUrl = dto.icon
     )
 }
