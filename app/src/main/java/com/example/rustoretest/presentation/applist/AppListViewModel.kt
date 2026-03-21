@@ -16,6 +16,7 @@ import kotlinx.coroutines.launch
 @HiltViewModel
 class AppListViewModel @Inject constructor(
     private val getAllAppUseCase: GetAllAppUseCase
+
 ) : ViewModel() {
     private val _state = MutableStateFlow<AppListState>(AppListState.Loading)
     val state = _state.asStateFlow()
@@ -33,6 +34,7 @@ class AppListViewModel @Inject constructor(
             _state.update { AppListState.Loading }
 
             val apps = getAllAppUseCase()
+            
             _state.update {
                 AppListState.Content(
                     appList = apps

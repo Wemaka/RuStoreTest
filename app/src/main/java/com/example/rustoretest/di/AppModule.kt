@@ -18,6 +18,7 @@ import com.example.rustoretest.domain.repository.AppDetailsRepository
 import com.example.rustoretest.domain.repository.AppListRepository
 import com.example.rustoretest.domain.usecase.GetAppDetailsUseCase
 import com.example.rustoretest.domain.usecase.GetAllAppUseCase
+import dagger.Binds
 import kotlinx.serialization.json.Json
 import okhttp3.MediaType.Companion.toMediaType
 import retrofit2.Retrofit
@@ -104,7 +105,7 @@ object AppModule {
     @Singleton
     fun provideAppListRepository(
         api: AppApi,
-        mapper: AppRemoteMapper,
+        mapper: AppRemoteMapper
     ): AppListRepository {
         return AppListRepositoryImpl(api, mapper)
     }
