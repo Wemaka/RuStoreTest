@@ -4,6 +4,7 @@ import android.util.Log
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.example.rustoretest.domain.repository.AppDetailsRepository
 import dagger.hilt.android.lifecycle.HiltViewModel
 import com.example.rustoretest.domain.usecase.GetAppDetailsUseCase
 import kotlinx.coroutines.channels.Channel
@@ -20,6 +21,7 @@ import javax.inject.Inject
 class AppDetailsViewModel @Inject constructor(
     savedStateHandle: SavedStateHandle,
     private val getAppDetailsUseCase: GetAppDetailsUseCase,
+    private val appDetailsRepository: AppDetailsRepository
 ) : ViewModel() {
     private val appId: String = savedStateHandle.get<String>("id") ?: "0"
     private val _state = MutableStateFlow<AppDetailsState>(AppDetailsState.Loading)
@@ -29,7 +31,7 @@ class AppDetailsViewModel @Inject constructor(
     val events = _events.receiveAsFlow()
 
     init {
-        getAppDetails()
+        observeAppDetails()
     }
 
     fun showUnderDevelopmentMessage() {
@@ -48,7 +50,7 @@ class AppDetailsViewModel @Inject constructor(
         }
     }
 
-    fun getAppDetails() {
+    fun observeAppDetails() {
         viewModelScope.launch {
             _state.value = AppDetailsState.Loading
 
@@ -61,6 +63,12 @@ class AppDetailsViewModel @Inject constructor(
                     descriptionCollapsed = false
                 )
             }
+        }
+    }
+
+    fun toggleWishlist() {
+        viewModelScope.launch {
+            appDetailsRepository.toggleWishlist(appId)
         }
     }
 }

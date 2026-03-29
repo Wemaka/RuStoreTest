@@ -11,13 +11,17 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.tooling.preview.Preview
+import com.example.rustoretest.R
 import com.example.rustoretest.presentation.theme.RuStoreTestTheme
 
 @Composable
 internal fun Toolbar(
     onBackClick: () -> Unit,
     onShareClick: () -> Unit,
+    onFavoriteClick: () -> Unit,
+    isFavorite: Boolean,
     modifier: Modifier = Modifier,
 ) {
     Row(
@@ -32,12 +36,23 @@ internal fun Toolbar(
                 tint = MaterialTheme.colorScheme.primary,
             )
         }
-        IconButton(onClick = onShareClick) {
-            Icon(
-                imageVector = Icons.Default.Share,
-                contentDescription = null,
-                tint = MaterialTheme.colorScheme.primary,
-            )
+        Row() {
+            IconButton(onClick = onFavoriteClick) {
+                Icon(
+                    painter = painterResource(R.drawable.ic_favorite).takeIf { !isFavorite } ?:
+                    painterResource(R.drawable.ic_favorite_solid),
+                    contentDescription = null,
+                    tint = MaterialTheme.colorScheme.primary,
+                )
+            }
+
+            IconButton(onClick = onShareClick) {
+                Icon(
+                    imageVector = Icons.Default.Share,
+                    contentDescription = null,
+                    tint = MaterialTheme.colorScheme.primary,
+                )
+            }
         }
     }
 }
@@ -49,6 +64,8 @@ private fun Preview() {
         Toolbar(
             onBackClick = {},
             onShareClick = {},
+            onFavoriteClick = {},
+            isFavorite = false
         )
     }
 }

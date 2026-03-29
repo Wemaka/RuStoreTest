@@ -8,6 +8,7 @@ import com.example.rustoretest.domain.model.AppDetails
 import com.example.rustoretest.domain.repository.AppDetailsRepository
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.withContext
 import javax.inject.Inject
@@ -19,7 +20,7 @@ class AppDetailsRepositoryImpl @Inject constructor(
     private val entityMapper: AppEntityMapper,
 ) : AppDetailsRepository {
 
-    override suspend fun getAppDetails(id: String): Flow<AppDetails> {
+    override suspend fun observeAppDetails(id: String): Flow<AppDetails> {
         return dao.getAppDetails(id).map { entity ->
             if (entity != null) {
                 entityMapper.toDomain(entity)
@@ -34,6 +35,13 @@ class AppDetailsRepositoryImpl @Inject constructor(
 
                 domain
             }
+        }
+    }
+
+    override suspend fun toggleWishlist(id: String) {
+        val currentEntity = dao.getAppDetails(id).first()
+        currentEntity?.let {
+            dao.updateWishlistStatus(id, !it.isInWishlist)
         }
     }
 }

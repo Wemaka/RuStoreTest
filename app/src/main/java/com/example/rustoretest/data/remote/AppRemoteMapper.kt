@@ -16,6 +16,7 @@ class AppRemoteMapper {
         iconUrl = dto.icon,
         screenshotUrlList = dto.screenshots,
         description = dto.description,
+        isInWishlist = dto.isInWishlist
     )
 
     fun toDomain(dto: AppListItemDto): AppListItem = AppListItem(

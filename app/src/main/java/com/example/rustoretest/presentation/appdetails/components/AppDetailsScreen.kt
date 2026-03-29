@@ -56,7 +56,7 @@ fun AppDetailsScreen(
 
             is AppDetailsState.Error -> {
                 AppDetailsError(
-                    onRefreshClick = { viewModel.getAppDetails() },
+                    onRefreshClick = { viewModel.observeAppDetails() },
                     modifier = Modifier
                         .fillMaxSize()
                         .safeDrawingPadding()
@@ -81,6 +81,9 @@ fun AppDetailsScreen(
                     },
                     onDeveloperClick = {
                         viewModel.showUnderDevelopmentMessage()
+                    },
+                    onFavoriteClick = {
+                        viewModel.toggleWishlist()
                     },
                     modifier = Modifier
                         .fillMaxSize()
